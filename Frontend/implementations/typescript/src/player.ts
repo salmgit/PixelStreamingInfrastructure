@@ -2,8 +2,8 @@
 
 export * from '@epicgames-ps/lib-pixelstreamingfrontend-ue5.6';
 export * from '@epicgames-ps/lib-pixelstreamingfrontend-ui-ue5.6';
-import { Config, Flags, Logger, LogLevel, NumericParameters, PixelStreaming } from '@epicgames-ps/lib-pixelstreamingfrontend-ue5.6';
-import { Application, PixelStreamingApplicationStyle } from '@epicgames-ps/lib-pixelstreamingfrontend-ui-ue5.6';
+import { Config, Flags, Logger, LogLevel, NumericParameters, OptionParameters, PixelStreaming } from '@epicgames-ps/lib-pixelstreamingfrontend-ue5.6';
+import { Application, ConfigUI, PixelStreamingApplicationStyle } from '@epicgames-ps/lib-pixelstreamingfrontend-ui-ue5.6';
 const PixelStreamingApplicationStyles =
     new PixelStreamingApplicationStyle();
 PixelStreamingApplicationStyles.applyStyleSheet();
@@ -42,19 +42,32 @@ document.body.onload = function() {
 function setupExtension(stream: PixelStreaming) {
 	if (chrome && chrome.runtime ) {
 		// The ID of the extension we want to talk to.
-		const extensionId = "aomhlmbihphkkjopmekhgmjbfalpljja";
-
+		const extensionId = "jmonjiilofnnocnmpjhfglajlimpkchj";
 		const port = chrome.runtime.connect(extensionId);
 
 		try {
 			port.onMessage.addListener(message => {
 				console.log(message);
-				stream.emitUIInteraction({
-					"command": "SwitchTile",
-					"tileA": message.left,
-					"TileB": message.middle,
-					"floor": message.right
-				});
+				const site = stream.config.getSettingOption(OptionParameters.CompanySite).value;
+
+				switch(site) {
+					case 'SAN':
+						stream.emitUIInteraction({
+							"command": "SwitchSan",
+							"tileA": message.left,
+							"TileB": message.middle,
+							"floor": message.right
+						});
+						break;
+					default:
+						stream.emitUIInteraction({
+							"command": "SwitchTile",
+							"tileA": message.left,
+							"TileB": message.middle,
+							"floor": message.right
+						});
+						break;
+				}
 			});
 			port.postMessage({command: "activate_camera"});
 		} catch(e) {

@@ -102,6 +102,7 @@ export class OptionParameters {
     static PreferredCodec = 'PreferredCodec' as const;
     static StreamerId = 'StreamerId' as const;
     static PreferredQuality = 'PreferredQuality' as const;
+    static CompanySite = 'CompanySite' as const;
 }
 
 export type OptionParametersKeys = Exclude<keyof typeof OptionParameters, 'prototype'>;
@@ -288,6 +289,20 @@ export class Config {
                     ? settings[OptionParameters.PreferredQuality]
                     : 'Default',
                 ['Default'],
+                useUrlParams
+            )
+        );
+
+        this.optionParameters.set(
+            OptionParameters.CompanySite,
+            new SettingOption(
+                OptionParameters.CompanySite,
+                'Company Site',
+                'Company site (Cera, Mar, San, etc.)',
+                settings && Object.prototype.hasOwnProperty.call(settings, OptionParameters.CompanySite)
+                    ? settings[OptionParameters.CompanySite]
+                    : 'CERA',
+                ['CERA', 'SAN', 'MAR'],
                 useUrlParams
             )
         );

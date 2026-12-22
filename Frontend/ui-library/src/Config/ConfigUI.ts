@@ -124,6 +124,18 @@ export class ConfigUI {
      * @param settingsElem - - The element that contains all the individual settings sections, flags, and so on.
      */
     populateSettingsElement(settingsElem: HTMLElement, settingsConfig: SettingsPanelConfiguration): void {
+        if (isSectionEnabled(settingsConfig, SettingsSections.Collab)) {
+            /* Setup all Collab specific settings */
+            const collabSettingSection = this.buildSectionWithHeading(settingsElem, SettingsSections.Collab);
+
+            // Make settings show up in DOM
+            if (isSettingEnabled(settingsConfig, OptionParameters.CompanySite))
+                this.addSettingOption(
+                    collabSettingSection,
+                    this.optionParametersUi.get(OptionParameters.CompanySite)
+                );
+        }
+
         if (isSectionEnabled(settingsConfig, SettingsSections.PixelStreaming)) {
             /* Setup all Pixel Streaming specific settings */
             const psSettingsSection = this.buildSectionWithHeading(
